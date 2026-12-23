@@ -2,6 +2,32 @@
 
 All notable changes to CID. Download installers from the [releases page](https://github.com/MohsenManoochehr/CID-releases/releases).
 
+## [1.5.0] - 2026-12-23
+
+### Command line
+
+- **Run CID from a terminal** with the new `cid` command. Turn it on under **Settings → Command line**, then open a new terminal.
+- `cid run my-site "Deploy"` starts a workflow, shows its log as it runs, and ends with an exit code scripts can use. Also: `cid status`, `projects`, `workflows`, `runs`, `logs`, `follow`, `stop` and `open`. `cid --help` explains them all.
+- Inside a project's folder you can leave out the project: `cid run "Deploy"`.
+- Add `--json` to any command to use its answer in a script.
+- If CID isn't open, the command starts it in the tray.
+- Commands are off until you turn them on, work only for your own user account, and can only start workflows you've saved.
+
+### In the background
+
+- **Keep CID in the tray** when you close its window, so pushes and schedules keep running. On Windows, CID can also start in the tray when you sign in. Both are off by default, under **Settings → Background**.
+- Opening CID again shows the window that's already open instead of starting a second copy.
+
+### Signing in
+
+- You **stay signed in** as long as you use CID at least once every 30 days. Before, you had to sign in again every 7 days.
+- If your sign-in ends while CID is open, CID now says so and shows the sign-in page. Before, pushes and schedules just stopped.
+
+### Fixes
+
+- Long logs are saved in full. Before, large pieces of output could be missing when you opened a run later.
+- A run's **Setup** log is saved too, so you can see afterwards why a run failed before its first step.
+
 ## [1.4.0] - 2026-11-19
 
 ### Export and import
